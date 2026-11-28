@@ -7827,10 +7827,11 @@
     {
       "id": "cc861f3b-4771-440c-a619-07f76801e5e5",
       "date": "2026-08-31",
-      "description": "RATA 7",
+      "description": "RATA 8",
       "debitAccountCode": "6140",
       "creditAccountCode": "4010",
-      "amount": 32
+      "amount": 32,
+      "updatedAt": 1795887725061
     },
     {
       "id": "d548c04e-f718-45d5-8885-4e46a702ad1e",
@@ -9817,6 +9818,24 @@
       "creditAccountCode": "4010",
       "amount": 18.5,
       "updatedAt": 1795809618346
+    },
+    {
+      "id": "0d53f50a-0498-4a0b-a43e-2cd5aa5e749e",
+      "date": "2026-11-28",
+      "description": "CULURGIONES PRANZO DA TY",
+      "debitAccountCode": "6010",
+      "creditAccountCode": "4010",
+      "amount": 45,
+      "updatedAt": 1795880548152
+    },
+    {
+      "id": "c3ccea9d-0369-4738-b6d6-a2bf69be04cb",
+      "date": "2026-11-28",
+      "description": "QUOTA CULURGIONES COMPETENZA MIKI",
+      "debitAccountCode": "4076",
+      "creditAccountCode": "6010",
+      "amount": 22.5,
+      "updatedAt": 1795880602274
     },
     {
       "id": "180c4c2e-525f-4d53-ab38-e41cc526c159",
