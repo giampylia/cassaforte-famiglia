@@ -1,6 +1,62 @@
 {
   "items": [
     {
+      "id": "v_1795966960691_487",
+      "title": "SUBITO2",
+      "username": "giampylia@gmail.com",
+      "encryptedPassword": {
+        "iv": "e38d9a38852a1b9baf9f90c9",
+        "cipher": "a70b78bc3c3b3b41e9e1a297e46f29f47d7cb7243c5bcc"
+      },
+      "encryptedPin": null,
+      "encryptedBmt": null,
+      "encryptedShopnl": null,
+      "encryptedNotes": null,
+      "createdAt": "29/11/2026"
+    },
+    {
+      "id": "v_1795966934256_495",
+      "title": "SUBITO",
+      "username": "info@iborghidimichele.it",
+      "encryptedPassword": {
+        "iv": "a19c288a181f83e77f211b86",
+        "cipher": "84b179efa5de85ea94ec3ef283ea8e2cbfbb394dc3b7f1"
+      },
+      "encryptedPin": null,
+      "encryptedBmt": null,
+      "encryptedShopnl": null,
+      "encryptedNotes": null,
+      "createdAt": "29/11/2026"
+    },
+    {
+      "id": "v_1795961441486_644",
+      "title": "INTERHOME ALTRE GPP",
+      "username": "IT60402",
+      "encryptedPassword": {
+        "iv": "65e2bebf6b99f21211a226b8",
+        "cipher": "4b04b48b1ba474f129b1d3c1df7574dc6462e98da1b35a9b"
+      },
+      "encryptedPin": null,
+      "encryptedBmt": null,
+      "encryptedShopnl": null,
+      "encryptedNotes": null,
+      "createdAt": "29/11/2026"
+    },
+    {
+      "id": "v_1795961361289_854",
+      "title": "INTERHOME TISIDDU MIKI",
+      "username": "IT66699",
+      "encryptedPassword": {
+        "iv": "a6117b33776a0b29dfef21ff",
+        "cipher": "647694bcec6806073d5887c55087c8345c8568392cbc273d"
+      },
+      "encryptedPin": null,
+      "encryptedBmt": null,
+      "encryptedShopnl": null,
+      "encryptedNotes": null,
+      "createdAt": "29/11/2026"
+    },
+    {
       "id": "v_1795725313727_235",
       "title": "FACEBOOK",
       "username": "giampylia@gmail.com",
@@ -47,8 +103,8 @@
       "title": "SPID",
       "username": "GIAMPY---",
       "encryptedPassword": {
-        "iv": "ca6e18b45343ea672355626e",
-        "cipher": "e31e861a359253def73f750ca2c74670ec2d3060b2eaa5e29f"
+        "iv": "03179e26bc3e29af8af27143",
+        "cipher": "dcf76ad27a3d9f92c8387be20483094111b25d5ac079141c29"
       },
       "encryptedPin": null,
       "encryptedBmt": null,
@@ -62,22 +118,13 @@
       "title": "CIE",
       "username": "giampylia@gmail.com",
       "encryptedPassword": {
-        "iv": "8bffd4b6a98a44a6e5d43dc7",
-        "cipher": "8872c2fbb7420f08863ea7d72287836f3a68041c927bc7f2aa60c3"
+        "iv": "09b08ee1b8eebd119d894c1a",
+        "cipher": "e89e9ee006b361e3b214a801354fbccec9e9069cd9b66af0cf2351"
       },
-      "encryptedPin": {
-        "iv": "ed88dfe98f8a064ceac74cb1",
-        "cipher": "96930b4f7d5ac84caecc64d05102073b5375b150424963dd"
-      },
-      "encryptedBmt": {
-        "iv": "d91ff456365088a1b4210fa1",
-        "cipher": "6023edfcd9ebc4af7e3d8296923755c5e4fb4a5ef50e4173d073180f"
-      },
+      "encryptedPin": null,
+      "encryptedBmt": null,
       "encryptedShopnl": null,
-      "encryptedNotes": {
-        "iv": "d47fa61140b07839898479cc",
-        "cipher": "e509803de6d2140317686565e9d5020c15590a1af021c48db32d31e61c05d274ee0c3176d3bb64f04387aef2f5417f29"
-      },
+      "encryptedNotes": null,
       "createdAt": "23/11/2026",
       "updatedAt": "25/11/2026"
     },
@@ -196,17 +243,17 @@
       "title": "TY",
       "username": "giampiero",
       "encryptedPassword": {
-        "iv": "7c794d64422948ace0fef5a3",
-        "cipher": "b74000588bc170c4969dacfec7887bd67fd329779e"
+        "iv": "3737ce8524f6dc1eedeb6fe5",
+        "cipher": "896372cfb4f4ad5700e140077dc3b7c918"
       },
       "encryptedPin": null,
       "encryptedBmt": null,
       "encryptedShopnl": null,
       "encryptedNotes": {
-        "iv": "7b45c29840b59220c5803386",
-        "cipher": "e3bb18861fc6201d7f45acb6e44da37efbed38775cd39ee30cb235573582cc"
+        "iv": "f4e5f3814fc38771b58be2c3",
+        "cipher": "45e48844f4743429c68c1a0bbdc22070761ba4538dc20caa34a3d2230c6cb433d9bcea9f73"
       },
-      "updatedAt": "2026-09-22T22:19:51.098Z"
+      "updatedAt": "26/11/2026"
     },
     {
       "id": "ent-1790115579618-398d",
@@ -328,5 +375,5 @@
       "updatedAt": "2026-11-15T19:49:30.436Z"
     }
   ],
-  "updatedAt": "2026-11-29T08:41:01.871Z"
+  "updatedAt": "2026-11-29T17:44:16.202Z"
 }

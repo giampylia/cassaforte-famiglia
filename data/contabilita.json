@@ -9838,6 +9838,15 @@
       "updatedAt": 1795880602274
     },
     {
+      "id": "e20faa47-57ab-47cd-a9a3-10384969260b",
+      "date": "2026-11-29",
+      "description": "TERRICCIO",
+      "debitAccountCode": "6010",
+      "creditAccountCode": "4010",
+      "amount": 14,
+      "updatedAt": 1795955474787
+    },
+    {
       "id": "180c4c2e-525f-4d53-ab38-e41cc526c159",
       "date": "2026-12-31",
       "description": "CHIUSURA DEL CONTO PER SEMPLIFICAZIONE",
