@@ -1,6 +1,35 @@
 {
   "items": [
     {
+      "id": "v_1796059127018_435",
+      "title": "EBAY2",
+      "username": "info@iborgthidimichele.it",
+      "encryptedPassword": {
+        "iv": "e0aa1cf553c3d255d885bb88",
+        "cipher": "9298ad3da1d0ba0d298fab67519a51297c31d1497f47dd"
+      },
+      "encryptedPin": null,
+      "encryptedBmt": null,
+      "encryptedShopnl": null,
+      "encryptedNotes": null,
+      "createdAt": "30/11/2026"
+    },
+    {
+      "id": "v_1796056758225_904",
+      "title": "EBAY1",
+      "username": "giampylia@gmail.com",
+      "encryptedPassword": {
+        "iv": "c69ca097206ecd8773dfadb2",
+        "cipher": "60a180c30f3db00dded9ca20460d903596e67d2adcc29c"
+      },
+      "encryptedPin": null,
+      "encryptedBmt": null,
+      "encryptedShopnl": null,
+      "encryptedNotes": null,
+      "createdAt": "30/11/2026",
+      "updatedAt": "30/11/2026"
+    },
+    {
       "id": "v_1795966960691_487",
       "title": "SUBITO2",
       "username": "giampylia@gmail.com",
@@ -103,8 +132,8 @@
       "title": "SPID",
       "username": "GIAMPY---",
       "encryptedPassword": {
-        "iv": "03179e26bc3e29af8af27143",
-        "cipher": "dcf76ad27a3d9f92c8387be20483094111b25d5ac079141c29"
+        "iv": "ca6e18b45343ea672355626e",
+        "cipher": "e31e861a359253def73f750ca2c74670ec2d3060b2eaa5e29f"
       },
       "encryptedPin": null,
       "encryptedBmt": null,
@@ -118,13 +147,22 @@
       "title": "CIE",
       "username": "giampylia@gmail.com",
       "encryptedPassword": {
-        "iv": "09b08ee1b8eebd119d894c1a",
-        "cipher": "e89e9ee006b361e3b214a801354fbccec9e9069cd9b66af0cf2351"
+        "iv": "8bffd4b6a98a44a6e5d43dc7",
+        "cipher": "8872c2fbb7420f08863ea7d72287836f3a68041c927bc7f2aa60c3"
       },
-      "encryptedPin": null,
-      "encryptedBmt": null,
+      "encryptedPin": {
+        "iv": "ed88dfe98f8a064ceac74cb1",
+        "cipher": "96930b4f7d5ac84caecc64d05102073b5375b150424963dd"
+      },
+      "encryptedBmt": {
+        "iv": "d91ff456365088a1b4210fa1",
+        "cipher": "6023edfcd9ebc4af7e3d8296923755c5e4fb4a5ef50e4173d073180f"
+      },
       "encryptedShopnl": null,
-      "encryptedNotes": null,
+      "encryptedNotes": {
+        "iv": "d47fa61140b07839898479cc",
+        "cipher": "e509803de6d2140317686565e9d5020c15590a1af021c48db32d31e61c05d274ee0c3176d3bb64f04387aef2f5417f29"
+      },
       "createdAt": "23/11/2026",
       "updatedAt": "25/11/2026"
     },
@@ -243,17 +281,17 @@
       "title": "TY",
       "username": "giampiero",
       "encryptedPassword": {
-        "iv": "3737ce8524f6dc1eedeb6fe5",
-        "cipher": "896372cfb4f4ad5700e140077dc3b7c918"
+        "iv": "7c794d64422948ace0fef5a3",
+        "cipher": "b74000588bc170c4969dacfec7887bd67fd329779e"
       },
       "encryptedPin": null,
       "encryptedBmt": null,
       "encryptedShopnl": null,
       "encryptedNotes": {
-        "iv": "f4e5f3814fc38771b58be2c3",
-        "cipher": "45e48844f4743429c68c1a0bbdc22070761ba4538dc20caa34a3d2230c6cb433d9bcea9f73"
+        "iv": "7b45c29840b59220c5803386",
+        "cipher": "e3bb18861fc6201d7f45acb6e44da37efbed38775cd39ee30cb235573582cc"
       },
-      "updatedAt": "26/11/2026"
+      "updatedAt": "2026-09-22T22:19:51.098Z"
     },
     {
       "id": "ent-1790115579618-398d",
@@ -375,5 +413,5 @@
       "updatedAt": "2026-11-15T19:49:30.436Z"
     }
   ],
-  "updatedAt": "2026-11-30T08:04:22.322Z"
+  "updatedAt": "2026-11-30T21:20:24.256Z"
 }

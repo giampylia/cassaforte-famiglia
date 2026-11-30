@@ -9743,10 +9743,11 @@
     {
       "id": "ab66cde0-95b0-4cbb-ad0b-4b42d9ee957d",
       "date": "2026-11-25",
-      "description": "RENDER COM",
+      "description": "RENDER COM 0,92€",
       "debitAccountCode": "4071",
       "creditAccountCode": "4043",
-      "amount": 0.92
+      "amount": 0.0001,
+      "updatedAt": 1796059601246
     },
     {
       "id": "958b666a-b85d-4a5b-a132-dab619bb6888",
@@ -9854,6 +9855,60 @@
       "creditAccountCode": "4010",
       "amount": 40,
       "updatedAt": 1795981358308
+    },
+    {
+      "id": "29d2a8a1-f678-4395-b8ed-0c170af5976c",
+      "date": "2026-11-30",
+      "description": "DATI A FRANCA PERCHÉ HA PERSO 5000",
+      "debitAccountCode": "5081",
+      "creditAccountCode": "4010",
+      "amount": 1000,
+      "updatedAt": 1796034304059
+    },
+    {
+      "id": "cab19908-8e87-4d85-aafc-0caa73119f27",
+      "date": "2026-11-30",
+      "description": "SPESA",
+      "debitAccountCode": "6110",
+      "creditAccountCode": "4010",
+      "amount": 3,
+      "updatedAt": 1796040958249
+    },
+    {
+      "id": "c97d975b-eec9-453f-a56c-b11fcec80c1f",
+      "date": "2026-11-30",
+      "description": "MOBILE PORTABIANCHERIA",
+      "debitAccountCode": "4076",
+      "creditAccountCode": "4043",
+      "amount": 110.56,
+      "updatedAt": 1796059152469
+    },
+    {
+      "id": "4711e682-550d-47d4-b7dc-d2986b85f55b",
+      "date": "2026-11-30",
+      "description": "MOBILE PORTABIANCHERIA CHIESTO RIMBORSO",
+      "debitAccountCode": "4076",
+      "creditAccountCode": "4043",
+      "amount": 115.56,
+      "updatedAt": 1796059238171
+    },
+    {
+      "id": "dc32b7ca-c8e7-4b7e-bf03-7456e7d4703a",
+      "date": "2026-11-30",
+      "description": "MOBILE PATTUMIERA 4 SCOMPARTI",
+      "debitAccountCode": "4076",
+      "creditAccountCode": "4043",
+      "amount": 140.21,
+      "updatedAt": 1796059315354
+    },
+    {
+      "id": "a601ff0b-0264-43e9-89e4-169fddc6f646",
+      "date": "2026-11-30",
+      "description": "RATA 9 TFR",
+      "debitAccountCode": "6140",
+      "creditAccountCode": "4043",
+      "amount": 31.83,
+      "updatedAt": 1796059521536
     },
     {
       "id": "180c4c2e-525f-4d53-ab38-e41cc526c159",
