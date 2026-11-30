@@ -9843,8 +9843,17 @@
       "description": "TERRICCIO",
       "debitAccountCode": "6010",
       "creditAccountCode": "4010",
-      "amount": 14,
-      "updatedAt": 1795955474787
+      "amount": 15,
+      "updatedAt": 1795981444642
+    },
+    {
+      "id": "998859f7-ebe4-4e5e-b7e0-5f1f192bd5ea",
+      "date": "2026-11-29",
+      "description": "PANETTONI BLACK SOUL",
+      "debitAccountCode": "5030",
+      "creditAccountCode": "4010",
+      "amount": 40,
+      "updatedAt": 1795981358308
     },
     {
       "id": "180c4c2e-525f-4d53-ab38-e41cc526c159",
