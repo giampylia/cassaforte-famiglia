@@ -454,6 +454,9 @@ function sanitizeServerProfiles(profiles) {
     if (p.id === 'admin-7726' || num === '7726' || num === '7796') {
       if (found7726) continue;
       found7726 = true;
+      const clean7726Roles = Array.from(
+        new Set(['Amministratore', ...((p.roles || []).filter((r) => r !== 'Socio' && r !== 'CD'))])
+      );
       cleaned.push({
         ...p,
         id: 'admin-7726',
@@ -462,10 +465,10 @@ function sanitizeServerProfiles(profiles) {
         last_name: 'Pilia',
         full_name: 'Giampiero Pilia',
         sede: p.sede || 'Quartu',
-        role: 'member',
-        is_super_admin: false,
+        role: 'admin',
+        is_super_admin: true,
         is_cd: true,
-        roles: ['Amministrativo'],
+        roles: clean7726Roles,
       });
       continue;
     }

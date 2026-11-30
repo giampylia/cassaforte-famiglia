@@ -1066,9 +1066,13 @@ function normalizeSuperAdminProfile(p?: Partial<Profile> | null): Profile {
   };
 }
 
-// 7726 corrisponde a Giampiero Pilia con ruolo Amministrativo e Componente CD (non LsC)
+// 7726 e 2406 corrispondono entrambi a Giampiero Pilia con pieni poteri di Super Admin (possono fare tutto)
 function normalizeProfile7726(p?: Partial<Profile> | null): Profile {
   const base = INITIAL_PROFILES[1]; // 7726 Giampiero Pilia
+  const existingRoles = Array.isArray(p?.roles)
+    ? p!.roles!.filter((r) => r !== 'Socio' && r !== 'CD')
+    : [];
+  const mergedRoles = Array.from(new Set(['Amministratore', ...existingRoles]));
 
   return {
     ...base,
@@ -1079,10 +1083,10 @@ function normalizeProfile7726(p?: Partial<Profile> | null): Profile {
     last_name: 'Pilia',
     full_name: 'Giampiero Pilia',
     sede: p?.sede === 'Soleminis' ? 'Soleminis' : 'Quartu',
-    role: 'member',
-    is_super_admin: false,
+    role: 'admin',
+    is_super_admin: true,
     is_cd: true,
-    roles: ['Amministrativo'],
+    roles: mergedRoles,
     phone: p?.phone || '070 881234',
     email: p?.email || 'giampiero.lia@gmail.com',
   };
@@ -1933,7 +1937,13 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     }
   }, [profiles, currentUser]);
 
-  const isSuperAdmin = Boolean(currentUser && isProtectedSuperAdmin(currentUser));
+  const isSuperAdmin = Boolean(
+    currentUser &&
+      (isProtectedSuperAdmin(currentUser) ||
+        isProtectedAmministrativo7726(currentUser) ||
+        currentUser.is_super_admin ||
+        currentUser.role === 'admin')
+  );
 
   const isCDMember = Boolean(
     currentUser &&
