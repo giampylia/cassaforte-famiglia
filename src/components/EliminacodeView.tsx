@@ -707,36 +707,84 @@ export const EliminacodeView: React.FC<EliminacodeViewProps> = ({ forceMonitorMo
         if (n.endDate && n.endDate < todayIso) return false;
         return true;
       })
-      .sort((a, b) => a.order - b.order);
+      .sort(
+        (a, b) =>
+          (a.orderIndex ?? (a as any).order ?? 0) - (b.orderIndex ?? (b as any).order ?? 0)
+      );
   }, [videoNotices, todayIso]);
 
   const [currentSlideIndex, setCurrentSlideIndex] = useState<number>(0);
   const [slideOpacity, setSlideOpacity] = useState<number>(1);
+  const [rawFallbackIds, setRawFallbackIds] = useState<Record<string, boolean>>({});
   const [imgErrors, setImgErrors] = useState<Record<string, boolean>>({});
+  const nextSlidePreloaderRef = useRef<HTMLImageElement | null>(null);
 
-  // Rotazione automatica degli avvisi video sul monitor con transizione dissolvenza e durata configurabile
+  const safeSlideIndex =
+    activeVideoNotices.length > 0 ? currentSlideIndex % activeVideoNotices.length : 0;
+  const currentVideoNotice =
+    activeVideoNotices.length > 0 ? activeVideoNotices[safeSlideIndex] : null;
+  const currentNoticeDurationSec = Math.max(1, Number(currentVideoNotice?.durationSec) || 7);
+
+  const getOptimizedSlideUrl = (rawUrl?: string, forceRaw = false) => {
+    const clean = String(rawUrl || '').trim();
+    if (!clean || forceRaw) return clean;
+    if (
+      clean.startsWith('https://lh3.googleusercontent.com/d/') &&
+      !/=[ws]\d+/i.test(clean) &&
+      !clean.includes('?')
+    ) {
+      return `${clean}=w1600`;
+    }
+    return clean;
+  };
+
+  // Pre-carica la slide successiva in anticipo così il cambio pagina ai 3 secondi avviene istantaneamente
+  useEffect(() => {
+    if (viewMode !== 'monitor' || activeVideoNotices.length <= 1) return;
+    const nextNotice = activeVideoNotices[(safeSlideIndex + 1) % activeVideoNotices.length];
+    const nextRaw = String(nextNotice?.imageUrl || '').trim();
+    if (!nextRaw || nextRaw.toLowerCase().endsWith('.pdf')) return;
+    const nextUrl = getOptimizedSlideUrl(
+      nextRaw,
+      Boolean(nextNotice?.id && rawFallbackIds[nextNotice.id])
+    );
+    if (nextSlidePreloaderRef.current) {
+      nextSlidePreloaderRef.current.src = '';
+    }
+    const pre = new Image();
+    pre.decoding = 'async';
+    pre.src = nextUrl;
+    nextSlidePreloaderRef.current = pre;
+    return () => {
+      pre.onload = null;
+      pre.onerror = null;
+    };
+  }, [viewMode, safeSlideIndex, activeVideoNotices, rawFallbackIds]);
+
+  // Rotazione automatica degli avvisi video sul monitor con durata precisa al millisecondo
   useEffect(() => {
     if (viewMode !== 'monitor' || activeVideoNotices.length <= 1) return;
 
-    const currentNotice = activeVideoNotices[currentSlideIndex % activeVideoNotices.length];
-    const duration = Math.max(3, currentNotice?.durationSec || 7) * 1000;
+    const totalMs = currentNoticeDurationSec * 1000;
+    const fadeMs = 200;
+    const fadeStartMs = Math.max(100, totalMs - fadeMs);
 
-    const timer = setTimeout(() => {
-      // Dissolvenza: fade out, cambia slide, poi fade in
+    setSlideOpacity(1);
+
+    const fadeTimer = setTimeout(() => {
       setSlideOpacity(0);
-      setTimeout(() => {
-        setCurrentSlideIndex((prev) => (prev + 1) % activeVideoNotices.length);
-        setSlideOpacity(1);
-      }, 400);
-    }, duration);
+    }, fadeStartMs);
 
-    return () => clearTimeout(timer);
-  }, [viewMode, activeVideoNotices, currentSlideIndex]);
+    const switchTimer = setTimeout(() => {
+      setCurrentSlideIndex((prev) => (prev + 1) % activeVideoNotices.length);
+      setSlideOpacity(1);
+    }, totalMs);
 
-  const currentVideoNotice =
-    activeVideoNotices.length > 0
-      ? activeVideoNotices[currentSlideIndex % activeVideoNotices.length]
-      : null;
+    return () => {
+      clearTimeout(fadeTimer);
+      clearTimeout(switchTimer);
+    };
+  }, [viewMode, safeSlideIndex, activeVideoNotices.length, currentNoticeDurationSec]);
 
   // Stato scansione Foto / PDF
   const [isScanning, setIsScanning] = useState<boolean>(false);
@@ -2657,9 +2705,12 @@ export const EliminacodeView: React.FC<EliminacodeViewProps> = ({ forceMonitorMo
                   }}
                 >
                   {(() => {
-                    const imgUrl = String(currentVideoNotice?.imageUrl || '').trim();
-                    const isPdf = imgUrl.toLowerCase().endsWith('.pdf');
-                    const hasFailed = Boolean(currentVideoNotice?.id && imgErrors[currentVideoNotice.id]);
+                    const noticeId = currentVideoNotice.id;
+                    const rawUrl = String(currentVideoNotice?.imageUrl || '').trim();
+                    const isPdf = rawUrl.toLowerCase().endsWith('.pdf');
+                    const useRaw = Boolean(noticeId && rawFallbackIds[noticeId]);
+                    const imgUrl = getOptimizedSlideUrl(rawUrl, useRaw);
+                    const hasFailed = Boolean(noticeId && imgErrors[noticeId]);
 
                     if (hasFailed || !imgUrl) {
                       return (
@@ -2684,7 +2735,8 @@ export const EliminacodeView: React.FC<EliminacodeViewProps> = ({ forceMonitorMo
                     if (isPdf) {
                       return (
                         <iframe
-                          src={currentVideoNotice.imageUrl}
+                          key={noticeId}
+                          src={rawUrl}
                           title={currentVideoNotice.title}
                           className="w-full h-full border-none bg-white"
                         />
@@ -2693,12 +2745,17 @@ export const EliminacodeView: React.FC<EliminacodeViewProps> = ({ forceMonitorMo
 
                     return (
                       <img
-                        src={currentVideoNotice.imageUrl}
+                        key={noticeId}
+                        src={imgUrl}
                         alt={currentVideoNotice.title}
+                        decoding="async"
                         className="w-full h-full object-contain"
                         onError={() => {
-                          if (currentVideoNotice?.id) {
-                            setImgErrors((prev) => ({ ...prev, [currentVideoNotice.id]: true }));
+                          if (!noticeId) return;
+                          if (!useRaw && imgUrl !== rawUrl) {
+                            setRawFallbackIds((prev) => ({ ...prev, [noticeId]: true }));
+                          } else {
+                            setImgErrors((prev) => ({ ...prev, [noticeId]: true }));
                           }
                         }}
                       />
@@ -2708,8 +2765,8 @@ export const EliminacodeView: React.FC<EliminacodeViewProps> = ({ forceMonitorMo
                   {/* Conteggio slide discreto in basso a destra sopra il bordo */}
                   {activeVideoNotices.length > 1 && (
                     <div className="absolute bottom-3 right-4 pointer-events-none z-10">
-                      <span className="rounded-full bg-black/80 text-emerald-200 font-bold text-xs sm:text-sm px-3.5 py-1 border border-white/30 backdrop-blur-md shadow-md">
-                        {currentSlideIndex + 1} / {activeVideoNotices.length}
+                      <span className="rounded-full bg-black/85 text-emerald-200 font-bold text-xs sm:text-sm px-3.5 py-1 border border-white/30 shadow-md">
+                        {safeSlideIndex + 1} / {activeVideoNotices.length}
                       </span>
                     </div>
                   )}

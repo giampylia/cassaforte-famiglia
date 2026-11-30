@@ -167,20 +167,20 @@ export const DEFAULT_ROLE_PERMISSIONS: RolePermissionsMap = {
   avvisi_video: {
     'Solo CD': 'edit',
     'Socio': 'none',
-    'Segreteria': 'none',
-    'Amministrativo': 'none',
-    'Didattica': 'none',
+    'Segreteria': 'edit',
+    'Amministrativo': 'edit',
+    'Didattica': 'edit',
     'Viaggi': 'none',
     'Amministratore': 'edit',
     'Biblioteca': 'none',
-    'Presidenza': 'view',
+    'Presidenza': 'edit',
     'LsC': 'none',
   },
   eliminacode: {
-    'Solo CD': 'none',
+    'Solo CD': 'view',
     'Socio': 'none',
     'Segreteria': 'edit',
-    'Amministrativo': 'none',
+    'Amministrativo': 'edit',
     'Didattica': 'none',
     'Viaggi': 'none',
     'Amministratore': 'edit',
@@ -269,8 +269,27 @@ export function normalizeRoleKey(role: string): ManagedRoleName {
 }
 
 /**
+ * Verifica se l'utente è l'Amministratore principale del portale (Socio 2406 o Socio 7726).
+ */
+export function isMainAdminUser(
+  user?: {
+    id?: string;
+    member_number?: string;
+    role?: string;
+    is_super_admin?: boolean;
+  } | null
+): boolean {
+  if (!user) return false;
+  const num = String(user.member_number || '').trim();
+  if (num === '2406' || num === '7726') return true;
+  if (user.id === 'admin-2406' || user.id === 'admin-7726') return true;
+  if (user.is_super_admin || user.role === 'admin') return true;
+  return false;
+}
+
+/**
  * Calcola il permesso effettivo di un utente per una data sezione.
- * L'Amministratore ha SEMPRE accesso 'edit'.
+ * L'Amministratore (2406 / 7726) ha SEMPRE accesso 'edit'.
  * Se l'utente ha più ruoli, prevale il permesso più elevato: edit > view > none.
  */
 export function computeUserSectionPermission(
@@ -290,8 +309,8 @@ export function computeUserSectionPermission(
 ): PermissionLevel {
   if (!user) return 'none';
 
-  // L'Amministratore/SuperAdmin ha SEMPRE tutti i permessi
-  if (user.is_super_admin || user.role === 'admin') {
+  // L'Amministratore/SuperAdmin (2406 e 7726) ha SEMPRE tutti i permessi
+  if (isMainAdminUser(user)) {
     return 'edit';
   }
 
@@ -313,16 +332,15 @@ export function computeUserSectionPermission(
     return 'edit';
   }
 
-  // Raccogli i ruoli effettivi:
-  // Se l'utente ha ruoli operativi specifici (es. LsC), sono questi a governare i suoi accessi.
-  // Se è membro del CD senza altri ruoli operativi specifici, si applica 'Solo CD'.
-  // Altrimenti è un semplice 'Socio'.
+  // Raccogli TUTTI i ruoli effettivi (incluso 'Solo CD' se è membro CD, senza mai perdere i permessi CD!)
   const userRoles: ManagedRoleName[] = [];
   if (explicitRoles.length > 0) {
     userRoles.push(...explicitRoles);
-  } else if (user.is_cd) {
+  }
+  if (user.is_cd && !userRoles.includes('Solo CD')) {
     userRoles.push('Solo CD');
-  } else {
+  }
+  if (userRoles.length === 0) {
     userRoles.push('Socio');
   }
 

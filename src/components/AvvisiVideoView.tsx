@@ -1,4 +1,4 @@
-import React, { useState, useRef } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import {
   Tv,
   Upload,
@@ -23,6 +23,7 @@ import {
 } from 'lucide-react';
 import { useApp } from '../context/AppContext';
 import { VideoNotice } from '../data/initialData';
+import { isMainAdminUser } from '../data/permissionsData';
 
 export const AvvisiVideoView: React.FC = () => {
   const {
@@ -34,6 +35,7 @@ export const AvvisiVideoView: React.FC = () => {
     updateVideoNotice,
     deleteVideoNotice,
     reorderVideoNotices,
+    getUserSectionPermission,
     publicUrl,
   } = useApp();
 
@@ -73,8 +75,33 @@ export const AvvisiVideoView: React.FC = () => {
 
   const monitorUrl = publicUrl ? `${publicUrl}/monitor` : `${window.location.origin}/monitor`;
 
-  // Controllo autorizzazioni: solo Super Admin (7726 / role admin) o membri con CD Sì
-  const canAccess = isSuperAdmin || isCDMember || currentUser?.role === 'admin';
+  // Verifica se un avviso è attualmente valido rispetto alla data odierna
+  const isNoticeCurrentlyActive = (notice: VideoNotice) => {
+    if (!notice.isActive) return false;
+    const today = new Date().toISOString().slice(0, 10);
+    if (notice.startDate && notice.startDate > today) return false;
+    if (notice.endDate && notice.endDate < today) return false;
+    return true;
+  };
+
+  const activeNoticesList = videoNotices.filter((n) => isNoticeCurrentlyActive(n));
+
+  useEffect(() => {
+    if (!previewModalOpen || activeNoticesList.length <= 1) return;
+    const cur = activeNoticesList[previewIndex % activeNoticesList.length];
+    const ms = Math.max(1, Number(cur?.durationSec) || 7) * 1000;
+    const t = setTimeout(() => {
+      setPreviewIndex((prev) => (prev + 1) % activeNoticesList.length);
+    }, ms);
+    return () => clearTimeout(t);
+  }, [previewModalOpen, previewIndex, activeNoticesList.length]);
+
+  // Controllo autorizzazioni allineato ai permessi ruolo e amministratori 2406/7726
+  const canAccess =
+    isSuperAdmin ||
+    isMainAdminUser(currentUser) ||
+    isCDMember ||
+    getUserSectionPermission('avvisi_video') !== 'none';
 
   if (!canAccess) {
     return (
@@ -83,14 +110,14 @@ export const AvvisiVideoView: React.FC = () => {
           <AlertCircle className="mx-auto h-12 w-12 text-rose-600 mb-2" />
           <h2 className="text-lg font-bold">Accesso Riservato</h2>
           <p className="text-sm mt-1 text-rose-700">
-            Questa sezione è riservata all&apos;Amministratore e ai componenti del Consiglio Direttivo (CD).
+            Questa sezione è riservata agli utenti autorizzati alla gestione degli Avvisi Video.
           </p>
         </div>
       </div>
     );
   }
 
-  // Helper per ridimensionare e comprimere l'immagine in formato Full HD (base64 permanente)
+  // Helper per ridimensionare e comprimere l'immagine in formato Full HD leggero (1600px max, anti-saturazione RAM TV)
   const compressImageFile = (file: File): Promise<string> => {
     return new Promise((resolve, reject) => {
       if (file.type === 'application/pdf' || file.name.toLowerCase().endsWith('.pdf')) {
@@ -108,7 +135,7 @@ export const AvvisiVideoView: React.FC = () => {
         img.onload = () => {
           let width = img.width;
           let height = img.height;
-          const maxDim = 2400;
+          const maxDim = 1600;
 
           if (width > maxDim || height > maxDim) {
             if (width > height) {
@@ -133,8 +160,8 @@ export const AvvisiVideoView: React.FC = () => {
           ctx.imageSmoothingQuality = 'high';
           ctx.drawImage(img, 0, 0, width, height);
 
-          // Compressione nitida ad alta risoluzione (JPEG 85%)
-          const compressed = canvas.toDataURL('image/jpeg', 0.85);
+          // Compressione nitida ma leggerissima per Smart TV / Safari (JPEG 82%)
+          const compressed = canvas.toDataURL('image/jpeg', 0.82);
           resolve(compressed);
         };
         img.onerror = () => resolve(rawResult);
@@ -209,7 +236,7 @@ export const AvvisiVideoView: React.FC = () => {
       title: title.trim(),
       imageUrl: finalUrl,
       tickerText: tickerText.trim() || title.trim(),
-      durationSec: Math.max(3, durationSec || 7),
+      durationSec: Math.max(1, durationSec || 7),
       transition,
       startDate: startDate || todayStr,
       endDate: endDate || nextMonthStr,
@@ -245,7 +272,7 @@ export const AvvisiVideoView: React.FC = () => {
     updateVideoNotice(id, {
       title: editTitle.trim(),
       tickerText: editTicker.trim(),
-      durationSec: Math.max(3, editDuration || 7),
+      durationSec: Math.max(1, editDuration || 7),
       transition: editTransition,
       startDate: editStartDate,
       endDate: editEndDate,
@@ -264,17 +291,6 @@ export const AvvisiVideoView: React.FC = () => {
     copy[targetIdx] = temp;
     reorderVideoNotices(copy);
   };
-
-  // Verifica se un avviso è attualmente valido rispetto alla data odierna
-  const isNoticeCurrentlyActive = (notice: VideoNotice) => {
-    if (!notice.isActive) return false;
-    const today = new Date().toISOString().slice(0, 10);
-    if (notice.startDate && notice.startDate > today) return false;
-    if (notice.endDate && notice.endDate < today) return false;
-    return true;
-  };
-
-  const activeNoticesList = videoNotices.filter((n) => isNoticeCurrentlyActive(n));
 
   return (
     <div className="mx-auto max-w-6xl p-4 sm:p-6 space-y-6">

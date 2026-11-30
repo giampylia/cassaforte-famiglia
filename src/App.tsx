@@ -22,8 +22,9 @@ import {
   Ticket,
   FileSpreadsheet,
 } from 'lucide-react';
-import { AppProvider, useApp } from './context/AppContext';
+import { AppProvider, useApp, AppSection } from './context/AppContext';
 import { getMemberParts, isProtectedSegreteriaMember } from './data/initialData';
+import { isMainAdminUser } from './data/permissionsData';
 import { AccessibilityTopBar } from './components/AccessibilityTopBar';
 import { LoginView } from './components/LoginView';
 import { MemberView } from './components/MemberView';
@@ -31,6 +32,7 @@ import { AdminDashboard } from './components/AdminDashboard';
 import { PiccolaCassaView } from './components/PiccolaCassaView';
 import { AnagraficaSociView } from './components/AnagraficaSociView';
 import { EliminacodeView } from './components/EliminacodeView';
+import { StandaloneMonitorView } from './components/StandaloneMonitorView';
 import { AvvisiVideoView } from './components/AvvisiVideoView';
 import { BibliotecaView } from './components/BibliotecaView';
 import { AutorizzazioniView } from './components/AutorizzazioniView';
@@ -54,7 +56,7 @@ const MainRouter: React.FC = () => {
     signOut,
   } = useApp();
 
-  const CURRENT_APP_VERSION = 'v94';
+  const CURRENT_APP_VERSION = 'v95';
   const [mobileDrawerOpen, setMobileDrawerOpen] = useState(false);
   const [isUpdatingApp, setIsUpdatingApp] = useState(false);
 
@@ -83,19 +85,6 @@ const MainRouter: React.FC = () => {
     url.searchParams.set('reload', String(Date.now()));
     window.location.replace(url.toString());
   };
-
-  // Permette di aprire direttamente lo schermo del Monitor Sala d'Attesa tramite /monitor, /sala o ?monitor=eliminacode senza login
-  const isDirectMonitorUrl =
-    typeof window !== 'undefined' &&
-    (['/monitor', '/sala', '/coda', '/eliminacode'].includes(
-      window.location.pathname.toLowerCase().replace(/\/+$/, '')
-    ) ||
-      new URLSearchParams(window.location.search).get('monitor') === 'eliminacode' ||
-      new URLSearchParams(window.location.search).get('eliminacode') === 'monitor');
-
-  if (isDirectMonitorUrl) {
-    return <EliminacodeView forceMonitorMode={true} />;
-  }
 
   if (!currentUser) {
     return (
@@ -147,8 +136,8 @@ const MainRouter: React.FC = () => {
   const canSeePrenotazioneEventi = getUserSectionPermission('prenotazione_eventi') !== 'none';
   const canSeeReport = getUserSectionPermission('report') !== 'none';
 
-  // Autorizzazioni visibile esclusivamente ad Amministratore (7726 o role === 'admin')
-  const canSeeAutorizzazioni = isSuperAdmin || currentUser.role === 'admin';
+  // Autorizzazioni visibile esclusivamente ad Amministratore (2406, 7726 o role === 'admin')
+  const canSeeAutorizzazioni = isMainAdminUser(currentUser);
 
   const menuItems = [
     {
@@ -558,6 +547,22 @@ class ErrorBoundary extends React.Component<
 }
 
 export function App() {
+  const isDirectMonitorUrl =
+    typeof window !== 'undefined' &&
+    (['/monitor', '/sala', '/coda', '/eliminacode'].includes(
+      window.location.pathname.toLowerCase().replace(/\/+$/, '')
+    ) ||
+      new URLSearchParams(window.location.search).get('monitor') === 'eliminacode' ||
+      new URLSearchParams(window.location.search).get('eliminacode') === 'monitor');
+
+  if (isDirectMonitorUrl) {
+    return (
+      <ErrorBoundary>
+        <StandaloneMonitorView />
+      </ErrorBoundary>
+    );
+  }
+
   return (
     <ErrorBoundary>
       <AppProvider>

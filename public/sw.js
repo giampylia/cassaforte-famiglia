@@ -1,9 +1,9 @@
-const CACHE_NAME = 'q3-fast-v94';
+const CACHE_NAME = 'q3-fast-v95';
 const CORE_ASSETS = [
   '/',
   '/index.html',
-  '/app.bundle.js?v=94',
-  '/app.bundle.css?v=94',
+  '/app.bundle.js?v=95',
+  '/app.bundle.css?v=95',
   '/q3-logo-transparent.png?v=3',
   '/q3.webmanifest?v=9',
   '/q3-icon-192.png?v=9',
@@ -11,6 +11,19 @@ const CORE_ASSETS = [
   '/q3-icon.jpeg',
   '/logo-associazione-qu3.png?v=15',
 ];
+
+const CORE_PATHS = new Set([
+  '/',
+  '/index.html',
+  '/app.bundle.js',
+  '/app.bundle.css',
+  '/q3-logo-transparent.png',
+  '/q3.webmanifest',
+  '/q3-icon-192.png',
+  '/q3-icon-512.png',
+  '/q3-icon.jpeg',
+  '/logo-associazione-qu3.png',
+]);
 
 self.addEventListener('install', (event) => {
   self.skipWaiting();
@@ -36,9 +49,16 @@ self.addEventListener('message', (event) => {
 self.addEventListener('fetch', (event) => {
   if (event.request.method !== 'GET') return;
   const url = new URL(event.request.url);
-  if (url.pathname.startsWith('/api/')) return;
 
-  // Network-first per avere sempre l'ultima versione senza rimanere bloccati sulla cache vecchia
+  // Non intercettare mai domini esterni (es. Google Drive lh3.googleusercontent.com), API, upload o pagine Monitor TV
+  if (url.origin !== self.location.origin) return;
+  if (url.pathname.startsWith('/api/') || url.pathname.startsWith('/uploads/')) return;
+  const cleanPath = url.pathname.toLowerCase().replace(/\/+$/, '') || '/';
+  if (['/monitor', '/sala', '/coda', '/eliminacode'].includes(cleanPath)) return;
+
+  // Gestisci in cache esclusivamente gli asset core leggeri dell'app
+  if (!CORE_PATHS.has(cleanPath)) return;
+
   event.respondWith(
     fetch(event.request)
       .then((networkResponse) => {

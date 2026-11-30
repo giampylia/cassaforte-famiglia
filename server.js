@@ -339,15 +339,57 @@ function saveDb(data) {
 }
 
 function broadcastUpdate(type, payload) {
-  const message = `data: ${JSON.stringify({
-    type,
-    payload,
-    publicUrl: publicCloudUrl,
-    timestamp: new Date().toISOString(),
-  })}\n\n`;
+  let fullMessage = null;
+  let monitorMessage = null;
+
   for (const res of sseClients) {
     try {
-      res.write(message);
+      if (res.__isMonitorClient) {
+        if (type === 'STATE_SYNC' && payload && payload.db) {
+          if (!monitorMessage) {
+            const activeNotices = (
+              Array.isArray(payload.db.videoNotices) ? payload.db.videoNotices : []
+            ).filter((n) => n && n.isActive !== false);
+            monitorMessage = `data: ${JSON.stringify({
+              type: 'MONITOR_SYNC',
+              payload: {
+                queueState: payload.db.queueState || null,
+                videoNotices: activeNotices,
+                videoNoticesUpdatedAt: Number(payload.db.videoNoticesUpdatedAt || 0),
+              },
+              timestamp: new Date().toISOString(),
+            })}\n\n`;
+          }
+          res.write(monitorMessage);
+        } else if (type === 'QUEUE_SYNC' || type === 'VIDEO_NOTICES_SYNC' || type === 'CONNECTED') {
+          const lightPayload =
+            type === 'VIDEO_NOTICES_SYNC' && payload && Array.isArray(payload.videoNotices)
+              ? {
+                  ...payload,
+                  videoNotices: payload.videoNotices.filter((n) => n && n.isActive !== false),
+                }
+              : payload;
+          res.write(
+            `data: ${JSON.stringify({
+              type,
+              payload: lightPayload,
+              publicUrl: publicCloudUrl,
+              timestamp: new Date().toISOString(),
+            })}\n\n`
+          );
+        }
+        continue;
+      }
+
+      if (!fullMessage) {
+        fullMessage = `data: ${JSON.stringify({
+          type,
+          payload,
+          publicUrl: publicCloudUrl,
+          timestamp: new Date().toISOString(),
+        })}\n\n`;
+      }
+      res.write(fullMessage);
     } catch {
       sseClients.delete(res);
     }
@@ -633,9 +675,12 @@ const server = http.createServer(async (req, res) => {
     return;
   }
 
-  const parsedUrl = (req.url || '/').split('?')[0];
+  const rawUrl = req.url || '/';
+  const parsedUrl = rawUrl.split('?')[0];
 
   if (parsedUrl === '/api/events' && req.method === 'GET') {
+    const isMonitorClient = /[?&]mode=monitor\b/i.test(rawUrl);
+    res.__isMonitorClient = isMonitorClient;
     res.writeHead(200, {
       'Content-Type': 'text/event-stream',
       'Cache-Control': 'no-cache',
@@ -653,6 +698,42 @@ const server = http.createServer(async (req, res) => {
     req.on('close', () => {
       sseClients.delete(res);
     });
+    return;
+  }
+
+  // Endpoint ultra-leggero (< 2 KB) esclusivo per il Monitor Sala d'Attesa (/monitor) anti-crash memoria TV
+  if (parsedUrl === '/api/monitor' && req.method === 'GET') {
+    const db = loadDb() || {};
+    const queueTs = Number(db?.queueState?.updatedAt || 0);
+    const vnTs = Number(db?.videoNoticesUpdatedAt || 0);
+    const monTag = `W/"mon_${queueTs}_${vnTs}"`;
+    if (req.headers['if-none-match'] === monTag) {
+      res.writeHead(304, {
+        'ETag': monTag,
+        'Access-Control-Allow-Origin': '*',
+        'Cache-Control': 'no-cache',
+      });
+      res.end();
+      return;
+    }
+    const queueState = db.queueState
+      ? sanitizeServerQueueState(db.queueState, db.profiles)
+      : null;
+    const activeNotices = (Array.isArray(db.videoNotices) ? db.videoNotices : []).filter(
+      (n) => n && n.isActive !== false
+    );
+    res.setHeader('ETag', monTag);
+    sendJson(
+      res,
+      200,
+      {
+        ok: true,
+        queueState,
+        videoNotices: activeNotices,
+        videoNoticesUpdatedAt: vnTs,
+      },
+      req
+    );
     return;
   }
 
