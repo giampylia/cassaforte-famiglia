@@ -9104,9 +9104,9 @@
       "date": "2026-10-22",
       "description": "GIROTTO",
       "debitAccountCode": "4043",
-      "creditAccountCode": "5010",
+      "creditAccountCode": "5022",
       "amount": 250,
-      "updatedAt": 1795614942754
+      "updatedAt": 1796084152282
     },
     {
       "id": "53d542ed-393d-4770-9501-d97081f313bd",
@@ -9909,6 +9909,15 @@
       "creditAccountCode": "4043",
       "amount": 31.83,
       "updatedAt": 1796059521536
+    },
+    {
+      "id": "8bf2e652-40b9-4b84-9963-51c4ec0ccf70",
+      "date": "2026-12-01",
+      "description": "SPESA",
+      "debitAccountCode": "4045",
+      "creditAccountCode": "8010",
+      "amount": 4437.99,
+      "updatedAt": 1796083777055
     },
     {
       "id": "180c4c2e-525f-4d53-ab38-e41cc526c159",
