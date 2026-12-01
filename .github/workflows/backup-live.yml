@@ -49,7 +49,7 @@ jobs:
           }
 
           (async () => {
-            const bases = ["https://giampy-app.onrender.com", "https://giampylia.onrender.com"];
+            const bases = ["https://giampylia.onrender.com"];
             let activeBase = null;
             let cont = null;
             for (const b of bases) {
@@ -66,16 +66,6 @@ jobs:
             }
             console.log("Backing up from:", activeBase, "entries:", cont.data.journalEntries.length);
 
-            const [vault, acq, lav, spesa, parkG, parkTy, parkMiki] = await Promise.all([
-              getJson(activeBase + "/api/vault/list"),
-              getJson(activeBase + "/api/acquisti/list"),
-              getJson(activeBase + "/api/lavori/list"),
-              getJson(activeBase + "/api/spesa/list"),
-              getJson(activeBase + "/api/parking?user=Giampy"),
-              getJson(activeBase + "/api/parking?user=Ty"),
-              getJson(activeBase + "/api/parking?user=Miki")
-            ]);
-
             try {
               execSync("git fetch origin backups:backups", { stdio: "ignore" });
               execSync("git checkout backups", { stdio: "inherit" });
@@ -88,26 +78,39 @@ jobs:
             try { prevCont = JSON.parse(fs.readFileSync("data/contabilita.json", "utf8")); } catch (e) {}
             const prevLen = prevCont && Array.isArray(prevCont.journalEntries) ? prevCont.journalEntries.length : 0;
             const delArr = Array.isArray(cont.deletedIds) ? cont.deletedIds : [];
-            if (cont.data.journalEntries.length >= prevLen || delArr.length > 0) {
-              fs.writeFileSync("data/contabilita.json", JSON.stringify({
-                accounts: cont.data.accounts,
-                budgetEntries: cont.data.budgetEntries,
-                journalEntries: cont.data.journalEntries
-              }, null, 2) + "\n");
+            if (cont.data.journalEntries.length < prevLen && delArr.length === 0) {
+              console.log("Skipping backup: live entries (" + cont.data.journalEntries.length + ") < previous backup (" + prevLen + ") without deletedIds.");
+              return;
             }
+
+            const [vault, acq, lav, spesa, parkG, parkTy, parkMiki] = await Promise.all([
+              getJson(activeBase + "/api/vault/list"),
+              getJson(activeBase + "/api/acquisti/list"),
+              getJson(activeBase + "/api/lavori/list"),
+              getJson(activeBase + "/api/spesa/list"),
+              getJson(activeBase + "/api/parking?user=Giampy"),
+              getJson(activeBase + "/api/parking?user=Ty"),
+              getJson(activeBase + "/api/parking?user=Miki")
+            ]);
+
+            fs.writeFileSync("data/contabilita.json", JSON.stringify({
+              accounts: cont.data.accounts,
+              budgetEntries: cont.data.budgetEntries,
+              journalEntries: cont.data.journalEntries
+            }, null, 2) + "\n");
             if (delArr.length > 0) {
               fs.writeFileSync("data/deleted_journal_ids.json", JSON.stringify(delArr, null, 2) + "\n");
             }
-            if (vault && Array.isArray(vault.items)) {
+            if (vault && Array.isArray(vault.items) && vault.items.length > 0) {
               fs.writeFileSync("data/vault_store.json", JSON.stringify({ items: vault.items, updatedAt: new Date().toISOString() }, null, 2) + "\n");
             }
-            if (acq && Array.isArray(acq.items)) {
+            if (acq && Array.isArray(acq.items) && acq.items.length > 0) {
               fs.writeFileSync("data/acquisti_store.json", JSON.stringify({ items: acq.items }, null, 2) + "\n");
             }
-            if (lav && Array.isArray(lav.items)) {
+            if (lav && Array.isArray(lav.items) && lav.items.length > 0) {
               fs.writeFileSync("data/lavori_store.json", JSON.stringify({ items: lav.items }, null, 2) + "\n");
             }
-            if (spesa && Array.isArray(spesa.items)) {
+            if (spesa && Array.isArray(spesa.items) && spesa.items.length > 0) {
               fs.writeFileSync("data/spesa_store.json", JSON.stringify(spesa, null, 2) + "\n");
             }
             if (parkG && parkG.user) {

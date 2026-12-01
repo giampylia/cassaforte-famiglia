@@ -7827,10 +7827,11 @@
     {
       "id": "cc861f3b-4771-440c-a619-07f76801e5e5",
       "date": "2026-08-31",
-      "description": "RATA 7",
+      "description": "RATA 8",
       "debitAccountCode": "6140",
       "creditAccountCode": "4010",
-      "amount": 32
+      "amount": 32,
+      "updatedAt": 1795887725061
     },
     {
       "id": "d548c04e-f718-45d5-8885-4e46a702ad1e",
@@ -9103,9 +9104,9 @@
       "date": "2026-10-22",
       "description": "GIROTTO",
       "debitAccountCode": "4043",
-      "creditAccountCode": "5010",
+      "creditAccountCode": "5022",
       "amount": 250,
-      "updatedAt": 1795614942754
+      "updatedAt": 1796084152282
     },
     {
       "id": "53d542ed-393d-4770-9501-d97081f313bd",
@@ -9684,14 +9685,6 @@
       "amount": 240
     },
     {
-      "id": "a128c53f-bb2b-47f2-836e-1b4886e17f20",
-      "date": "2026-11-24",
-      "description": "GITA NATURALISTICA BADDE SALIGHES",
-      "debitAccountCode": "6010",
-      "creditAccountCode": "4010",
-      "amount": 31.5
-    },
-    {
       "id": "b21c256e-05aa-44b2-921e-2554b610f17a",
       "date": "2026-11-24",
       "description": "FATTURA ELETTRICA CAVARO",
@@ -9750,10 +9743,11 @@
     {
       "id": "ab66cde0-95b0-4cbb-ad0b-4b42d9ee957d",
       "date": "2026-11-25",
-      "description": "RENDER COM",
+      "description": "RENDER COM 0,92€",
       "debitAccountCode": "4071",
       "creditAccountCode": "4043",
-      "amount": 0.92
+      "amount": 0.0001,
+      "updatedAt": 1796059601246
     },
     {
       "id": "958b666a-b85d-4a5b-a132-dab619bb6888",
@@ -9764,12 +9758,175 @@
       "amount": 61.38
     },
     {
+      "id": "fc90cc58-4743-4bf3-bb2a-3bb8b1d706d7",
+      "date": "2026-11-25",
+      "description": "SPESA",
+      "debitAccountCode": "6110",
+      "creditAccountCode": "4010",
+      "amount": 2,
+      "updatedAt": 1795633042031
+    },
+    {
+      "id": "8d2ecccf-1655-4599-9a12-8b8fc4278fc3",
+      "date": "2026-11-25",
+      "description": "SPESA",
+      "debitAccountCode": "6110",
+      "creditAccountCode": "4010",
+      "amount": 2,
+      "updatedAt": 1795640083976
+    },
+    {
+      "id": "9bf9c7e0-38a4-4945-b889-e4fc9f8db782",
+      "date": "2026-11-26",
+      "description": "GASOLIO",
+      "debitAccountCode": "6041",
+      "creditAccountCode": "4010",
+      "amount": 40,
+      "updatedAt": 1795698306769
+    },
+    {
+      "id": "7b46e29c-1e96-417a-a419-51133180d9d9",
+      "date": "2026-11-26",
+      "description": "CASSAFORTE TESORERIA",
+      "debitAccountCode": "4071",
+      "creditAccountCode": "4010",
+      "amount": 120.6,
+      "updatedAt": 1795698593583
+    },
+    {
+      "id": "3346593f-ed7f-4d19-8f9f-eee279f2b410",
+      "date": "2026-11-26",
+      "description": "LED TERRARIO",
+      "debitAccountCode": "6010",
+      "creditAccountCode": "4010",
+      "amount": 7.4,
+      "updatedAt": 1795709771765
+    },
+    {
       "id": "1723e51c-0a65-455d-ae90-5358932ee133",
       "date": "2026-11-27",
       "description": "FATTURA ELETTRICA TISIDDU 46,77€",
       "debitAccountCode": "6052",
       "creditAccountCode": "4043",
-      "amount": 0
+      "amount": 46.77,
+      "updatedAt": 1795807733454
+    },
+    {
+      "id": "0fdee88c-874f-49e0-9b97-395841746536",
+      "date": "2026-11-27",
+      "description": "SPESA",
+      "debitAccountCode": "6110",
+      "creditAccountCode": "4010",
+      "amount": 18.5,
+      "updatedAt": 1795809618346
+    },
+    {
+      "id": "0d53f50a-0498-4a0b-a43e-2cd5aa5e749e",
+      "date": "2026-11-28",
+      "description": "CULURGIONES PRANZO DA TY",
+      "debitAccountCode": "6010",
+      "creditAccountCode": "4010",
+      "amount": 45,
+      "updatedAt": 1795880548152
+    },
+    {
+      "id": "c3ccea9d-0369-4738-b6d6-a2bf69be04cb",
+      "date": "2026-11-28",
+      "description": "QUOTA CULURGIONES COMPETENZA MIKI",
+      "debitAccountCode": "4076",
+      "creditAccountCode": "6010",
+      "amount": 22.5,
+      "updatedAt": 1795880602274
+    },
+    {
+      "id": "e20faa47-57ab-47cd-a9a3-10384969260b",
+      "date": "2026-11-29",
+      "description": "TERRICCIO",
+      "debitAccountCode": "6010",
+      "creditAccountCode": "4010",
+      "amount": 15,
+      "updatedAt": 1795981444642
+    },
+    {
+      "id": "998859f7-ebe4-4e5e-b7e0-5f1f192bd5ea",
+      "date": "2026-11-29",
+      "description": "PANETTONI BLACK SOUL",
+      "debitAccountCode": "5030",
+      "creditAccountCode": "4010",
+      "amount": 40,
+      "updatedAt": 1795981358308
+    },
+    {
+      "id": "29d2a8a1-f678-4395-b8ed-0c170af5976c",
+      "date": "2026-11-30",
+      "description": "DATI A FRANCA PERCHÉ HA PERSO 5000",
+      "debitAccountCode": "5081",
+      "creditAccountCode": "4010",
+      "amount": 1000,
+      "updatedAt": 1796034304059
+    },
+    {
+      "id": "cab19908-8e87-4d85-aafc-0caa73119f27",
+      "date": "2026-11-30",
+      "description": "SPESA",
+      "debitAccountCode": "6110",
+      "creditAccountCode": "4010",
+      "amount": 3,
+      "updatedAt": 1796040958249
+    },
+    {
+      "id": "c97d975b-eec9-453f-a56c-b11fcec80c1f",
+      "date": "2026-11-30",
+      "description": "MOBILE PORTABIANCHERIA",
+      "debitAccountCode": "4076",
+      "creditAccountCode": "4043",
+      "amount": 110.56,
+      "updatedAt": 1796059152469
+    },
+    {
+      "id": "4711e682-550d-47d4-b7dc-d2986b85f55b",
+      "date": "2026-11-30",
+      "description": "MOBILE PORTABIANCHERIA CHIESTO RIMBORSO",
+      "debitAccountCode": "4076",
+      "creditAccountCode": "4043",
+      "amount": 115.56,
+      "updatedAt": 1796059238171
+    },
+    {
+      "id": "dc32b7ca-c8e7-4b7e-bf03-7456e7d4703a",
+      "date": "2026-11-30",
+      "description": "MOBILE PATTUMIERA 4 SCOMPARTI",
+      "debitAccountCode": "4076",
+      "creditAccountCode": "4043",
+      "amount": 140.21,
+      "updatedAt": 1796059315354
+    },
+    {
+      "id": "a601ff0b-0264-43e9-89e4-169fddc6f646",
+      "date": "2026-11-30",
+      "description": "RATA 9 TFR",
+      "debitAccountCode": "6140",
+      "creditAccountCode": "4043",
+      "amount": 31.83,
+      "updatedAt": 1796059521536
+    },
+    {
+      "id": "8bf2e652-40b9-4b84-9963-51c4ec0ccf70",
+      "date": "2026-12-01",
+      "description": "SPESA",
+      "debitAccountCode": "4045",
+      "creditAccountCode": "8010",
+      "amount": 4437.99,
+      "updatedAt": 1796083777055
+    },
+    {
+      "id": "53fd01ed-86d2-4f34-8b67-f29ba0e5c919",
+      "date": "2026-12-01",
+      "description": "CASSAFORTE UFFICIO",
+      "debitAccountCode": "4010",
+      "creditAccountCode": "4071",
+      "amount": 129.6,
+      "updatedAt": 1796157811043
     },
     {
       "id": "180c4c2e-525f-4d53-ab38-e41cc526c159",
