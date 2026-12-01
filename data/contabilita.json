@@ -9920,6 +9920,15 @@
       "updatedAt": 1796083777055
     },
     {
+      "id": "53fd01ed-86d2-4f34-8b67-f29ba0e5c919",
+      "date": "2026-12-01",
+      "description": "CASSAFORTE UFFICIO",
+      "debitAccountCode": "4010",
+      "creditAccountCode": "4071",
+      "amount": 129.6,
+      "updatedAt": 1796157811043
+    },
+    {
       "id": "180c4c2e-525f-4d53-ab38-e41cc526c159",
       "date": "2026-12-31",
       "description": "CHIUSURA DEL CONTO PER SEMPLIFICAZIONE",
