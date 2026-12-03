@@ -9929,6 +9929,60 @@
       "updatedAt": 1796157811043
     },
     {
+      "id": "c99176cd-39f8-42c3-8e4a-05b81b375a8b",
+      "date": "2026-12-02",
+      "description": "RIMBORSO CAUZIONE ELENA FACCHINI",
+      "debitAccountCode": "5023",
+      "creditAccountCode": "4043",
+      "amount": 106.99,
+      "updatedAt": 1796223613445
+    },
+    {
+      "id": "e2136205-4784-43f2-9914-c061fe5f24d6",
+      "date": "2026-12-02",
+      "description": "ENERGIA ELETTRICA CARICO ELENA FACCHINI",
+      "debitAccountCode": "5023",
+      "creditAccountCode": "6052",
+      "amount": 53.01,
+      "updatedAt": 1796223748193
+    },
+    {
+      "id": "869f2845-4cf0-4b87-995f-ec56a965135b",
+      "date": "2026-12-02",
+      "description": "ACQUA CARICO ELENA FACCHINI",
+      "debitAccountCode": "5023",
+      "creditAccountCode": "6063",
+      "amount": 15,
+      "updatedAt": 1796223815474
+    },
+    {
+      "id": "434b7015-bf3a-41ae-ad03-353e80d10420",
+      "date": "2026-12-02",
+      "description": "AFFITTO ELENA FACCHINI",
+      "debitAccountCode": "5023",
+      "creditAccountCode": "8040",
+      "amount": 315,
+      "updatedAt": 1796223849106
+    },
+    {
+      "id": "7f16ed69-5f53-4e39-abf8-d48cbe404c68",
+      "date": "2026-12-02",
+      "description": "SALDO BOOKING MENNENNE",
+      "debitAccountCode": "4043",
+      "creditAccountCode": "8040",
+      "amount": 135,
+      "updatedAt": 1796223877177
+    },
+    {
+      "id": "ebb197bc-b4ca-4b11-bfb7-9e5de187033d",
+      "date": "2026-12-02",
+      "description": "SALDO BOOKING TISIDDU",
+      "debitAccountCode": "4076",
+      "creditAccountCode": "8040",
+      "amount": 503,
+      "updatedAt": 1796223893569
+    },
+    {
       "id": "180c4c2e-525f-4d53-ab38-e41cc526c159",
       "date": "2026-12-31",
       "description": "CHIUSURA DEL CONTO PER SEMPLIFICAZIONE",
